@@ -1,0 +1,741 @@
+{
+  "entities": {
+    "AdminRegistry": {
+      "title": "Admin Registry",
+      "description": "Trusted administrator UID registry for platform administration and staff oversight.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "org_admin", "gym_admin", "trainer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "RoleAssignment": {
+      "title": "Role Assignment",
+      "description": "Admin-managed email-keyed role and page assignment record enabling pre-registered staff/coaches to receive their assigned role on first Google sign-in.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer",
+            "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
+            "facilities_reviewer", "member"
+          ]
+        },
+        "userId": { "type": "string", "maxLength": 128 },
+        "assignedPages": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "updatedAt"]
+    },
+    "WorkspaceUser": {
+      "title": "Workspace User",
+      "description": "Authenticated TakeHealth staff, coach, or member account with role and page permissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer",
+            "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
+            "facilities_reviewer", "member"
+          ]
+        },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "memberId": { "type": "string", "maxLength": 64 },
+        "staffCode": { "type": "string", "maxLength": 64 },
+        "pin": { "type": "string", "maxLength": 8 },
+        "staffQrValue": { "type": "string", "maxLength": 240 },
+        "shiftStartTime": { "type": "string", "maxLength": 16 },
+        "isCurrentlyClockedIn": { "type": "boolean" },
+        "lastClockInTime": { "type": "string", "maxLength": 64 },
+        "lastClockOutTime": { "type": "string", "maxLength": 64 },
+        "assignedPages": { "type": "array" },
+        "coachTitle": { "type": "string", "maxLength": 160 },
+        "experienceYears": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "philosophy": { "type": "string", "maxLength": 500 },
+        "certifications": { "type": "array" },
+        "specialties": { "type": "array" },
+        "studioLocation": { "type": "string", "maxLength": 160 },
+        "availableHours": { "type": "string", "maxLength": 120 },
+        "languages": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "assignedPages", "createdAt", "updatedAt"]
+    },
+    "CoachProfile": {
+      "title": "Public Coach Profile",
+      "description": "Non-PII public profile of active TakeHealth coaches displayed to enrolled clients.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "coachTitle": { "type": "string", "maxLength": 160 },
+        "experienceYears": { "type": "number" },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "philosophy": { "type": "string", "maxLength": 500 },
+        "certifications": { "type": "array" },
+        "specialties": { "type": "array" },
+        "studioLocation": { "type": "string", "maxLength": 160 },
+        "availableHours": { "type": "string", "maxLength": 120 },
+        "languages": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "isActive", "createdAt", "updatedAt"]
+    },
+    "Member": {
+      "title": "Member Record",
+      "description": "Enrolled TakeHealth wellness client profile, subscription status, and assessment record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other"] },
+        "dob": { "type": "string", "maxLength": 32 },
+        "bloodGroup": { "type": "string", "maxLength": 16 },
+        "height": { "type": "string", "maxLength": 32 },
+        "currentWeight": { "type": "number" },
+        "targetWeight": { "type": "number" },
+        "bodyFat": { "type": "number" },
+        "muscleMass": { "type": "number" },
+        "bmi": { "type": "number" },
+        "restingHeartRate": { "type": "number" },
+        "pin": { "type": "string", "maxLength": 8 },
+        "profilePhoto": { "type": "string", "maxLength": 500 },
+        "address": { "type": "string", "maxLength": 300 },
+        "emergencyContact": { "type": "object" },
+        "currentPlanId": { "type": "string", "maxLength": 128 },
+        "currentPlanName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Active", "Expiring Soon", "Expired", "Suspended"] },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "trainerName": { "type": "string", "maxLength": 120 },
+        "joinedDate": { "type": "string", "maxLength": 32 },
+        "nextRenewalDate": { "type": "string", "maxLength": 32 },
+        "totalCycleDays": { "type": "number" },
+        "daysRemaining": { "type": "number" },
+        "totalDaysPresent": { "type": "number" },
+        "totalHoursLogged": { "type": "number" },
+        "workoutStreak": { "type": "number" },
+        "monthlyAttendanceRate": { "type": "number" },
+        "qrCodeValue": { "type": "string", "maxLength": 300 },
+        "isCurrentlyCheckedIn": { "type": "boolean" },
+        "lastCheckInTime": { "type": "string", "maxLength": 64 },
+        "lastCheckOutTime": { "type": "string", "maxLength": 64 },
+        "activeSessionId": { "type": "string", "maxLength": 128 },
+        "fitnessGoal": { "type": "string", "maxLength": 240 },
+        "allergies": { "type": "string", "maxLength": 300 },
+        "nin": { "type": "string", "maxLength": 64 },
+        "maritalStatus": { "type": "string", "maxLength": 40 },
+        "fitnessAssessment": { "type": "object" },
+        "fitnessAssessments": { "type": "array" },
+        "afitProfileId": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "memberNumber", "fullName", "email", "currentPlanId", "currentPlanName",
+        "status", "joinedDate", "nextRenewalDate", "daysRemaining", "totalDaysPresent",
+        "workoutStreak", "monthlyAttendanceRate", "qrCodeValue", "isCurrentlyCheckedIn",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "MembershipPlan": {
+      "title": "Membership Plan",
+      "description": "Subscription tier definition and pricing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cycleDays": { "type": "number" },
+        "price": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "features": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "memberCount": { "type": "number" },
+        "color": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "cycleDays", "price", "features", "isActive", "createdAt", "updatedAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Operational or service department profile and budget.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 500 },
+        "leadName": { "type": "string", "maxLength": 120 },
+        "leadEmail": { "type": "string", "maxLength": 160 },
+        "staffCount": { "type": "number" },
+        "openRequestsCount": { "type": "number" },
+        "monthlyBudget": { "type": "number" },
+        "spentBudget": { "type": "number" },
+        "isSharedService": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "type", "monthlyBudget", "spentBudget", "isSharedService", "createdAt", "updatedAt"]
+    },
+    "MembershipCycle": {
+      "title": "Membership Cycle",
+      "description": "Historical billing and attendance cycle for a member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "cycleNumber": { "type": "number" },
+        "planId": { "type": "string", "maxLength": 128 },
+        "planName": { "type": "string", "maxLength": 120 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "amountPaid": { "type": "number" },
+        "discount": { "type": "number" },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "trainerName": { "type": "string", "maxLength": 120 },
+        "attendanceDays": { "type": "number" },
+        "totalCycleDays": { "type": "number" },
+        "startingWeight": { "type": "number" },
+        "endingWeight": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed", "expired"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberEmail", "cycleNumber", "planId", "planName", "startDate", "endDate", "amountPaid", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance Record",
+      "description": "Real-time client clock-in and clock-out log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "memberNumber": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 32 },
+        "checkInTime": { "type": "string", "maxLength": 64 },
+        "checkOutTime": { "type": "string", "maxLength": 64 },
+        "checkInTimestamp": { "type": "number" },
+        "checkOutTimestamp": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "hoursLogged": { "type": "number" },
+        "status": { "type": "string", "enum": ["present", "absent", "holiday"] },
+        "trainerName": { "type": "string", "maxLength": 120 },
+        "workoutType": { "type": "string", "maxLength": 160 },
+        "caloriesBurned": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberEmail", "memberName", "memberNumber", "date", "status", "createdAt", "updatedAt"]
+    },
+    "StaffClockRecord": {
+      "title": "Staff Clock Record",
+      "description": "Real-time staff shift clock-in and clock-out record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "staffCode": { "type": "string", "maxLength": 64 },
+        "role": { "type": "string", "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 32 },
+        "clockInTime": { "type": "string", "maxLength": 64 },
+        "clockOutTime": { "type": "string", "maxLength": 64 },
+        "clockInTimestamp": { "type": "number" },
+        "clockOutTimestamp": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "hoursLogged": { "type": "number" },
+        "method": { "type": "string", "enum": ["QR", "PIN"] },
+        "expectedShiftStart": { "type": "string", "maxLength": 16 },
+        "isLate": { "type": "boolean" },
+        "lateMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "staffCode", "role", "date", "clockInTime", "method", "createdAt", "updatedAt"]
+    },
+    "WorkoutSession": {
+      "title": "Workout Session",
+      "description": "Assigned workout plan and completion status for a member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "trainerId": { "type": "string", "maxLength": 128 },
+        "trainerName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 32 },
+        "durationMinutes": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "exercises": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberEmail", "memberName", "title", "category", "date", "durationMinutes", "exercises", "completed", "createdAt", "updatedAt"]
+    },
+    "FitnessMetric": {
+      "title": "Fitness Metric",
+      "description": "Body composition and fitness progress check-in record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 32 },
+        "weight": { "type": "number" },
+        "bodyFat": { "type": "number" },
+        "muscleMass": { "type": "number" },
+        "bmi": { "type": "number" },
+        "caloriesBurned": { "type": "number" },
+        "steps": { "type": "number" },
+        "heartRateAvg": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberEmail", "date", "weight", "createdAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Milestone badge earned by a member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberEmail": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 300 },
+        "icon": { "type": "string", "maxLength": 16 },
+        "earnedDate": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "enum": ["streak", "weight", "visits", "milestone"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "memberId", "memberEmail", "title", "description", "earnedDate", "category", "createdAt"]
+    },
+    "OperationalRequest": {
+      "title": "Operational Request",
+      "description": "Department service, procurement, or maintenance ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "maxLength": 64 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "requesterName": { "type": "string", "maxLength": 120 },
+        "requesterRole": { "type": "string", "maxLength": 40 },
+        "estimatedCost": { "type": "number" },
+        "businessReason": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "maxLength": 40 },
+        "createdDateStr": { "type": "string", "maxLength": 64 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "assignedTo": { "type": "string", "maxLength": 120 },
+        "comments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "departmentName", "type", "priority", "requesterName", "status", "comments", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense Claim",
+      "description": "Department expense claim and approval lifecycle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "submittedBy": { "type": "string", "maxLength": 120 },
+        "amount": { "type": "number" },
+        "category": { "type": "string", "maxLength": 64 },
+        "purpose": { "type": "string", "maxLength": 300 },
+        "supplier": { "type": "string", "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["Pending Review", "Approved", "Rejected", "Settled"] },
+        "reviewerName": { "type": "string", "maxLength": 120 },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "settlementDate": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "departmentName", "submittedBy", "amount", "category", "purpose", "status", "createdAt", "updatedAt"]
+    },
+    "Deliverable": {
+      "title": "Deliverable",
+      "description": "Departmental task milestone and progress record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "progress": { "type": "number" },
+        "status": { "type": "string", "enum": ["Not Started", "In Progress", "Due Soon", "Overdue", "Blocked", "Complete"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "definitionOfDone": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "departmentName", "ownerName", "dueDate", "progress", "status", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Item",
+      "description": "Consumable or operational supply stock record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 64 },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "minLevel": { "type": "number" },
+        "reorderLevel": { "type": "number" },
+        "location": { "type": "string", "maxLength": 160 },
+        "custodian": { "type": "string", "maxLength": 120 },
+        "lastUpdated": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "departmentName", "quantity", "unit", "minLevel", "reorderLevel", "createdAt", "updatedAt"]
+    },
+    "InventoryMovement": {
+      "title": "Inventory Movement",
+      "description": "Append-only ledger of stock receipts, usage, transfers, and wastage.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemName": { "type": "string", "maxLength": 160 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "type": { "type": "string", "enum": ["Receipt", "Usage", "Transfer", "Wastage", "Correction"] },
+        "quantityChange": { "type": "number" },
+        "newQuantity": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 400 },
+        "performedBy": { "type": "string", "maxLength": 120 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "itemId", "itemName", "type", "quantityChange", "newQuantity", "performedBy", "timestamp", "createdAt"]
+    },
+    "DepartmentReport": {
+      "title": "Department Report",
+      "description": "Uploaded staff, coach, or departmental performance report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "departmentId": { "type": "string", "maxLength": 128 },
+        "departmentName": { "type": "string", "maxLength": 120 },
+        "reportType": { "type": "string", "maxLength": 64 },
+        "period": { "type": "string", "maxLength": 64 },
+        "submittedBy": { "type": "string", "maxLength": 120 },
+        "submissionDate": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Submitted", "Approved", "Returned"] },
+        "highlights": { "type": "string", "maxLength": 2000 },
+        "challenges": { "type": "string", "maxLength": 1000 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentSize": { "type": "string", "maxLength": 40 },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "feedback": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "departmentName", "reportType", "period", "submittedBy", "status", "highlights", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "Notification Item",
+      "description": "Real-time workspace notification or official circular.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "alert"] },
+        "category": { "type": "string", "enum": ["general", "official_circular"] },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "targetEmail": { "type": "string", "maxLength": 160 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "message", "type", "category", "timestamp", "read", "createdAt", "updatedAt"]
+    },
+    "AuditEvent": {
+      "title": "Audit Event",
+      "description": "Immutable operational audit log record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actor": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 40 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "department": { "type": "string", "maxLength": 120 },
+        "recordType": { "type": "string", "maxLength": 64 },
+        "recordId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 160 },
+        "previousStatus": { "type": "string", "maxLength": 64 },
+        "newStatus": { "type": "string", "maxLength": 64 },
+        "comment": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actor", "role", "timestamp", "recordType", "recordId", "action", "createdAt"]
+    },
+    "AFitDeviceConnection": {
+      "title": "AFit Device Connection",
+      "description": "Authorized AFit Smart Scale health-hub connection state and sync preferences for a Wellness_OS member.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "platform": { "type": "string", "enum": ["ios_healthkit", "android_health_connect", "file_export"] },
+        "status": { "type": "string", "enum": ["disconnected", "connected", "permission_revoked", "error"] },
+        "requestedMetrics": { "type": "array" },
+        "grantedMetrics": { "type": "array" },
+        "deniedMetrics": { "type": "array" },
+        "autoSyncOnOpen": { "type": "boolean" },
+        "backgroundSyncEnabled": { "type": "boolean" },
+        "sharedHouseholdMode": { "type": "boolean" },
+        "androidCompatibilityStatus": { "type": "string", "enum": ["unverified", "verified_supported", "verified_partial", "incompatible"] },
+        "connectedAt": { "type": "string", "maxLength": 64 },
+        "disconnectedAt": { "type": "string", "maxLength": 64 },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "lastSyncCursor": { "type": "string", "maxLength": 64 },
+        "lastSyncStatus": { "type": "string", "enum": ["success", "partial", "failed", "permission_revoked"] },
+        "lastSyncTrigger": { "type": "string", "enum": ["initial_historical", "automatic", "background", "manual", "file_import"] },
+        "lastErrorCode": { "type": "string", "maxLength": 64 },
+        "lastErrorMessage": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "memberId", "memberNumber", "platform", "status",
+        "requestedMetrics", "grantedMetrics", "deniedMetrics",
+        "autoSyncOnOpen", "backgroundSyncEnabled", "sharedHouseholdMode",
+        "androidCompatibilityStatus", "createdAt", "updatedAt"
+      ]
+    },
+    "AFitBodyCompositionRecord": {
+      "title": "AFit Body Composition Record",
+      "description": "Normalized, immutable AFit Smart Scale BIA measurement synced from Apple HealthKit, Android Health Connect, or export upload.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sourcePlatform": { "type": "string", "enum": ["ios_healthkit", "android_health_connect", "file_export"] },
+        "sourceAppName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sourceAppIdentifier": { "type": "string", "maxLength": 160 },
+        "sourceDeviceModel": { "type": "string", "maxLength": 120 },
+        "sourceProfileLabel": { "type": "string", "maxLength": 120 },
+        "measurementMethod": { "type": "string", "enum": ["BIA Estimate", "Scale Weight Only", "Unknown"] },
+        "dedupKey": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "ownershipStatus": { "type": "string", "enum": ["confirmed", "pending_review", "rejected"] },
+        "ambiguityReason": { "type": "string", "maxLength": 400 },
+        "confirmedByUserId": { "type": "string", "maxLength": 128 },
+        "confirmedAt": { "type": "string", "maxLength": 64 },
+        "measuredAt": { "type": "string", "minLength": 10, "maxLength": 64 },
+        "measuredTimezoneOffset": { "type": "string", "maxLength": 16 },
+        "importedAt": { "type": "string", "minLength": 10, "maxLength": 64 },
+        "syncLogId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weightKg": { "type": "number" },
+        "bmi": { "type": "number" },
+        "bodyFatPct": { "type": "number" },
+        "fatMassKg": { "type": "number" },
+        "leanBodyMassKg": { "type": "number" },
+        "muscleMassKg": { "type": "number" },
+        "skeletalMuscleMassKg": { "type": "number" },
+        "skeletalMusclePct": { "type": "number" },
+        "bodyWaterPct": { "type": "number" },
+        "bodyWaterKg": { "type": "number" },
+        "boneMassKg": { "type": "number" },
+        "visceralFatLevel": { "type": "number" },
+        "basalMetabolicRateKcal": { "type": "number" },
+        "externalRecordIds": { "type": "object" },
+        "rawUnitAudit": { "type": "object" },
+        "availableMetrics": { "type": "array" },
+        "unavailableMetrics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "memberId", "memberNumber", "sourcePlatform", "sourceAppName",
+        "measurementMethod", "dedupKey", "ownershipStatus", "measuredAt", "importedAt",
+        "syncLogId", "availableMetrics", "createdAt", "updatedAt"
+      ]
+    },
+    "AFitSyncLogEntry": {
+      "title": "AFit Sync Audit Log Entry",
+      "description": "Append-only audit record for every AFit cloud synchronization run.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "connectionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "platform": { "type": "string", "enum": ["ios_healthkit", "android_health_connect", "file_export"] },
+        "syncType": { "type": "string", "enum": ["initial_historical", "automatic", "background", "manual", "file_import"] },
+        "windowStart": { "type": "string", "maxLength": 64 },
+        "windowEnd": { "type": "string", "maxLength": 64 },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "completedAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["success", "partial", "failed", "permission_revoked"] },
+        "recordsFetched": { "type": "number" },
+        "recordsImported": { "type": "number" },
+        "recordsPendingReview": { "type": "number" },
+        "duplicatesSkipped": { "type": "number" },
+        "invalidSamplesSkipped": { "type": "number" },
+        "metricsSynced": { "type": "array" },
+        "unavailableMetrics": { "type": "array" },
+        "retryCount": { "type": "number" },
+        "errorCode": { "type": "string", "maxLength": 64 },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "connectionId", "memberId", "memberNumber", "platform",
+        "syncType", "windowStart", "windowEnd", "startedAt", "completedAt",
+        "status", "recordsFetched", "recordsImported", "recordsPendingReview",
+        "duplicatesSkipped", "invalidSamplesSkipped", "metricsSynced",
+        "retryCount", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Trusted admin/coach UID documents authorized for platform management and AFit oversight."
+    },
+    "/roleAssignments/{emailKey}": {
+      "schema": { "$ref": "#/entities/RoleAssignment" },
+      "description": "Admin-managed email-keyed role and page assignments verified by Firestore security rules."
+    },
+    "/workspaceUsers/{userId}": {
+      "schema": { "$ref": "#/entities/WorkspaceUser" },
+      "description": "Real-time directory of authenticated TakeHealth staff, coaches, and client portal accounts."
+    },
+    "/coachProfiles/{coachId}": {
+      "schema": { "$ref": "#/entities/CoachProfile" },
+      "description": "Non-PII active coach directory accessible to authenticated clients."
+    },
+    "/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Enrolled TakeHealth members, onboarding assessments, and live check-in state."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/MembershipPlan" },
+      "description": "Active membership plans and pricing cycles."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Organization service departments, shared services, and monthly budgets."
+    },
+    "/cycles/{cycleId}": {
+      "schema": { "$ref": "#/entities/MembershipCycle" },
+      "description": "Historical membership subscription and renewal cycles."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Live client QR/PIN clock-in and clock-out attendance logs."
+    },
+    "/staffClock/{recordId}": {
+      "schema": { "$ref": "#/entities/StaffClockRecord" },
+      "description": "Live staff shift clock-in and clock-out logs."
+    },
+    "/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutSession" },
+      "description": "Assigned workout sessions and client completion status."
+    },
+    "/metrics/{metricId}": {
+      "schema": { "$ref": "#/entities/FitnessMetric" },
+      "description": "Client body composition and fitness progress logs."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Live client milestone badges earned through attendance and progress."
+    },
+    "/requests/{requestId}": {
+      "schema": { "$ref": "#/entities/OperationalRequest" },
+      "description": "Department service, maintenance, and procurement requests."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Expense claims, approvals, and settlements."
+    },
+    "/deliverables/{deliverableId}": {
+      "schema": { "$ref": "#/entities/Deliverable" },
+      "description": "Departmental deliverables and completion progress."
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Supply and equipment stock catalog."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Append-only stock movement audit ledger."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/DepartmentReport" },
+      "description": "Uploaded staff, coach, and department reports."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Real-time notifications and official circulars."
+    },
+    "/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditEvent" },
+      "description": "Immutable operational audit event stream."
+    },
+    "/afitConnections/{connectionId}": {
+      "schema": { "$ref": "#/entities/AFitDeviceConnection" },
+      "description": "Per-member AFit Smart Scale health hub connection status, permissions, and sync cursors."
+    },
+    "/afitRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/AFitBodyCompositionRecord" },
+      "description": "Normalized, deduplicated AFit Smart Scale body composition measurements synced from phone health hubs or exports."
+    },
+    "/afitSyncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AFitSyncLogEntry" },
+      "description": "Append-only AFit synchronization audit history logs."
+    }
+  }
+}

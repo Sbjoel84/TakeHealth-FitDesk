@@ -1,11 +1,38 @@
-<div align="center">
+# TakeHealth FitDesk
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Unified fitness, wellness, and organizational operating system for TakeHealth, built with React, TypeScript, Vite, Tailwind CSS, and Firebase.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+To typecheck and build for production:
 
-</div>
+```bash
+npm run lint
+npm run build
+```
+
+## Publishing to GitHub
+
+1. **Push your code to GitHub**
+   - Use the **Save to GitHub** / GitHub export option in the workspace toolbar, or initialize and push manually:
+     ```bash
+     git init
+     git add .
+     git commit -m "Initial commit"
+     git branch -M main
+     git remote add origin https://github.com/<your-username>/<your-repo>.git
+     git push -u origin main
+     ```
+
+2. **Publish live via GitHub Pages (included workflow)**
+   - In your GitHub repository, open **Settings → Pages**.
+   - Under **Build and deployment → Source**, select **GitHub Actions**.
+   - Pushing to `main` automatically triggers `.github/workflows/deploy-pages.yml`, which typechecks, builds with the proper repository base path, and publishes your site.
+
+3. **Authorize your GitHub Pages domain in Firebase**
+   - In the Firebase Console, go to **Authentication → Settings → Authorized domains** and add `<your-username>.github.io` so Google Sign-In works on the published URL.

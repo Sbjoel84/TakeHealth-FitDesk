@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+  --font-serif: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+  --font-mono: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: Tahoma, Verdana, 'Segoe UI', Geneva, sans-serif;
+  }
+
+  html.dark body {
+    color: #f1f5f9;
+    background-color: #090d16;
+  }
+}
+
+/* Custom scrollbars for clean dashboards */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

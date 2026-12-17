@@ -1,0 +1,8 @@
+{
+  "name": "Remix TakeHealth FitDesk",
+  "description": "Unified fitness, wellness, and organizational operating system for TakeHealth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
