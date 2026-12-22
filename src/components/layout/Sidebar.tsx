@@ -133,6 +133,7 @@ export const Sidebar: React.FC = () => {
     gym_admin: 'Gym Admin',
     receptionist: 'Receptionist',
     trainer: 'Personal Trainer',
+    dentist: 'Dentist',
     dept_lead: 'Department Lead',
     dept_staff: 'Department Staff',
     finance_reviewer: 'Finance Reviewer',

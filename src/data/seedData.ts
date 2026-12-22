@@ -37,6 +37,7 @@ export const ROLE_DEFAULT_PAGES: Record<Role, string[]> = {
   gym_admin: ['dashboard', 'qr-checkin', 'clients', 'memberships', 'attendance', 'workouts', 'trainers', 'reception', 'reports-analytics'],
   receptionist: ['reception', 'qr-checkin', 'clients', 'attendance', 'memberships'],
   trainer: ['trainers', 'clients', 'workouts', 'attendance', 'qr-checkin', 'reports-analytics'],
+  dentist: ['clients', 'attendance', 'qr-checkin', 'requests', 'reports-analytics'],
   dept_lead: ['departments', 'deliverables', 'inventory', 'requests', 'reports-analytics', 'qr-checkin'],
   dept_staff: ['deliverables', 'expenses', 'inventory', 'requests', 'qr-checkin', 'reports-analytics'],
   finance_reviewer: ['dashboard', 'expenses', 'approvals', 'billing', 'reports-analytics', 'qr-checkin'],

@@ -21,7 +21,7 @@
         "role": {
           "type": "string",
           "enum": [
-            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer",
+            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
             "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
             "facilities_reviewer", "member"
           ]
@@ -44,7 +44,7 @@
         "role": {
           "type": "string",
           "enum": [
-            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer",
+            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
             "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
             "facilities_reviewer", "member"
           ]

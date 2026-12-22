@@ -24,6 +24,7 @@ const ROLE_OPTIONS: { value: Role; label: string }[] = [
   { value: 'gym_admin', label: 'Gym / Department Admin' },
   { value: 'receptionist', label: 'Receptionist' },
   { value: 'trainer', label: 'Coach / Personal Trainer' },
+  { value: 'dentist', label: 'Dentist' },
   { value: 'member', label: 'Member / Client Portal' },
   { value: 'dept_lead', label: 'Department Lead' },
   { value: 'dept_staff', label: 'Department Staff' },

@@ -4,6 +4,7 @@ export type Role =
   | 'gym_admin'
   | 'receptionist'
   | 'trainer'
+  | 'dentist'
   | 'dept_lead'
   | 'dept_staff'
   | 'finance_reviewer'

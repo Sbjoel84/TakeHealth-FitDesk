@@ -177,7 +177,7 @@ export function checkQrAuthorization(
   }
 
   // 2. Gym Admin, Receptionist, Personal Trainer have front desk / floor clearance
-  if (role === 'gym_admin' || role === 'receptionist' || role === 'trainer') {
+  if (role === 'gym_admin' || role === 'receptionist' || role === 'trainer' || role === 'dentist') {
     return {
       authorized: true,
       reason: 'Staff Operation Clearance (Front Desk & Trainer Hub)',

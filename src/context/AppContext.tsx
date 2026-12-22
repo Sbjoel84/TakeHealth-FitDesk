@@ -221,6 +221,7 @@ function getDefaultLandingView(role: Role, allowedPages?: string[]): string {
     gym_admin: 'dashboard',
     receptionist: 'reception',
     trainer: 'trainers',
+    dentist: 'clients',
     member: 'client-portal',
     dept_lead: 'departments',
     dept_staff: 'deliverables',
