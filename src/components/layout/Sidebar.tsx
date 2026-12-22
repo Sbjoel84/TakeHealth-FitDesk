@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { TakeHealthLogo } from '../common/TakeHealthLogo';
 import { UserAvatar } from '../common/UserAvatar';
+import { isFullAccessRole } from '../../types';
 import { ROLE_DEFAULT_PAGES } from '../../data/seedData';
 import {
   LayoutDashboard,
@@ -75,7 +76,7 @@ export const Sidebar: React.FC = () => {
   ];
 
   const getNavItems = () => {
-    if (role === 'super_admin') {
+    if (isFullAccessRole(role)) {
       return [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
         { id: 'qr-checkin', label: 'QR Check-In Station', icon: QrCode },
@@ -129,6 +130,8 @@ export const Sidebar: React.FC = () => {
 
   const roleLabelMap: Record<string, string> = {
     super_admin: 'Super Admin',
+    admin: 'Admin',
+    chairman: 'Chairman',
     org_admin: 'Org Admin',
     gym_admin: 'Gym Admin',
     receptionist: 'Receptionist',

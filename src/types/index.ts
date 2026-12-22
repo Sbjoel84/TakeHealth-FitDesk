@@ -1,5 +1,7 @@
 export type Role =
   | 'super_admin'
+  | 'admin'
+  | 'chairman'
   | 'org_admin'
   | 'gym_admin'
   | 'receptionist'
@@ -12,6 +14,11 @@ export type Role =
   | 'facilities_reviewer'
   | 'ordinary_staff'
   | 'member';
+
+/** Roles with unrestricted access to every page and the whole OS. */
+export const FULL_ACCESS_ROLES: Role[] = ['super_admin', 'admin', 'chairman'];
+export const isFullAccessRole = (role?: Role | null): boolean =>
+  !!role && FULL_ACCESS_ROLES.includes(role);
 
 export type DepartmentType =
   | 'fitness'

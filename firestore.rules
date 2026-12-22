@@ -42,7 +42,7 @@ service cloud.firestore {
         userEmail() in ['ravoltng@gmail.com', 'joelyahaya7@gmail.com'] ||
         (
           exists(/databases/$(database)/documents/roleAssignments/$(userEmail())) &&
-          get(/databases/$(database)/documents/roleAssignments/$(userEmail())).data.role in ['super_admin', 'org_admin', 'gym_admin']
+          get(/databases/$(database)/documents/roleAssignments/$(userEmail())).data.role in ['super_admin', 'admin', 'chairman', 'org_admin', 'gym_admin']
         )
       );
     }
@@ -88,7 +88,7 @@ service cloud.firestore {
         data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
         isValidId(data.uid) &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
-        data.role in ['super_admin', 'org_admin', 'gym_admin', 'trainer'] &&
+        data.role in ['super_admin', 'admin', 'chairman', 'org_admin', 'gym_admin', 'trainer'] &&
         data.createdAt is timestamp;
     }
 
@@ -97,7 +97,7 @@ service cloud.firestore {
         data.keys().hasOnly(['email', 'role', 'workspaceUserId', 'assignedPages', 'createdAt', 'updatedAt']) &&
         isValidEmailKey(data.email) &&
         data.role in [
-          'super_admin', 'org_admin', 'gym_admin', 'receptionist', 'trainer', 'dentist',
+          'super_admin', 'admin', 'chairman', 'org_admin', 'gym_admin', 'receptionist', 'trainer', 'dentist',
           'dept_lead', 'dept_staff', 'ordinary_staff', 'finance_reviewer', 'procurement_reviewer',
           'facilities_reviewer', 'member'
         ] &&
@@ -122,7 +122,7 @@ service cloud.firestore {
         data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
         data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
         data.role in [
-          'super_admin', 'org_admin', 'gym_admin', 'receptionist', 'trainer', 'dentist',
+          'super_admin', 'admin', 'chairman', 'org_admin', 'gym_admin', 'receptionist', 'trainer', 'dentist',
           'dept_lead', 'dept_staff', 'ordinary_staff', 'finance_reviewer', 'procurement_reviewer',
           'facilities_reviewer', 'member'
         ] &&
@@ -591,7 +591,7 @@ service cloud.firestore {
         isValidOptionalString(data, 'challenges', 1000) &&
         isValidOptionalString(data, 'attendanceOrUsageSummary', 1000) &&
         (!('metrics' in data) || (data.metrics is list && data.metrics.size() <= 25)) &&
-        (!('recipientRole' in data) || data.recipientRole in ['super_admin', 'org_admin']) &&
+        (!('recipientRole' in data) || data.recipientRole in ['super_admin', 'admin', 'chairman', 'org_admin']) &&
         isValidOptionalString(data, 'attachmentName', 200) &&
         isValidOptionalString(data, 'attachmentSize', 40) &&
         isValidOptionalString(data, 'reviewedBy', 120) &&

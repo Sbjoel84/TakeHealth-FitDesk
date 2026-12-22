@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Member } from '../../types';
+import { Member, isFullAccessRole } from '../../types';
 import { computeLiveMemberStats, getLocalDateStr } from '../../utils/attendanceUtils';
 import {
   ClientOnboardingAssessmentForm,
@@ -52,7 +52,7 @@ export const TrainerDashboard: React.FC = () => {
     m =>
       m.trainerId === currentUser.id ||
       (m.trainerName && m.trainerName.toLowerCase() === currentUser.name.toLowerCase()) ||
-      currentUser.role === 'super_admin'
+      isFullAccessRole(currentUser.role)
   );
   const selectableClients = trainerClients.length > 0 ? trainerClients : members;
 

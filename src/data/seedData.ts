@@ -33,6 +33,8 @@ export const ALL_PLATFORM_PAGES: {
 
 export const ROLE_DEFAULT_PAGES: Record<Role, string[]> = {
   super_admin: ALL_PLATFORM_PAGES.map(p => p.id),
+  admin: ALL_PLATFORM_PAGES.map(p => p.id),
+  chairman: ALL_PLATFORM_PAGES.map(p => p.id),
   org_admin: ['dashboard', 'qr-checkin', 'clients', 'memberships', 'attendance', 'operations', 'requests', 'approvals', 'departments', 'reports-analytics', 'billing'],
   gym_admin: ['dashboard', 'qr-checkin', 'clients', 'memberships', 'attendance', 'workouts', 'trainers', 'reception', 'reports-analytics'],
   receptionist: ['reception', 'qr-checkin', 'clients', 'attendance', 'memberships'],

@@ -1,5 +1,5 @@
 import QRCode from 'qrcode';
-import { Member, UserProfile } from '../types';
+import { Member, UserProfile, isFullAccessRole } from '../types';
 
 export interface EncryptedCheckInPayload {
   version: string;
@@ -168,7 +168,7 @@ export function checkQrAuthorization(
   const role = currentUser.role;
 
   // 1. Super Admin and Org Admin have unconditional global clearance
-  if (role === 'super_admin' || role === 'org_admin') {
+  if (isFullAccessRole(role) || role === 'org_admin') {
     return {
       authorized: true,
       reason: 'Administrative Security Clearance (Full Access)',

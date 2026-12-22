@@ -7,7 +7,7 @@
       "properties": {
         "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "email": { "type": "string", "format": "email", "maxLength": 160 },
-        "role": { "type": "string", "enum": ["super_admin", "org_admin", "gym_admin", "trainer"] },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "chairman", "org_admin", "gym_admin", "trainer"] },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "email", "role", "createdAt"]
@@ -21,7 +21,7 @@
         "role": {
           "type": "string",
           "enum": [
-            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
+            "super_admin", "admin", "chairman", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
             "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
             "facilities_reviewer", "member"
           ]
@@ -44,7 +44,7 @@
         "role": {
           "type": "string",
           "enum": [
-            "super_admin", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
+            "super_admin", "admin", "chairman", "org_admin", "gym_admin", "receptionist", "trainer", "dentist",
             "dept_lead", "dept_staff", "ordinary_staff", "finance_reviewer", "procurement_reviewer",
             "facilities_reviewer", "member"
           ]

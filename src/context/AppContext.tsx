@@ -21,7 +21,8 @@ import {
   DepartmentReport,
   NotificationItem,
   AuditEvent,
-  StaffClockRecord
+  StaffClockRecord,
+  isFullAccessRole
 } from '../types';
 import { ROLE_DEFAULT_PAGES } from '../data/seedData';
 import { verifyAndDecryptToken } from '../utils/qrSecurity';
@@ -217,6 +218,8 @@ const THEME_STORAGE_KEY = 'takehealth_theme_mode';
 function getDefaultLandingView(role: Role, allowedPages?: string[]): string {
   const preferredOrder: Record<Role, string> = {
     super_admin: 'dashboard',
+    admin: 'dashboard',
+    chairman: 'dashboard',
     org_admin: 'dashboard',
     gym_admin: 'dashboard',
     receptionist: 'reception',
@@ -459,7 +462,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // Super Admin dynamic page access check
   const hasPageAccess = (pageId: string): boolean => {
-    if (currentUser.role === 'super_admin') return true;
+    if (isFullAccessRole(currentUser.role)) return true;
     const assigned = currentUser.assignedPages ?? ROLE_DEFAULT_PAGES[currentUser.role] ?? [];
     if (pageId === 'notifications' || pageId === 'onboarding' || pageId === 'login') return true;
     return assigned.includes(pageId);

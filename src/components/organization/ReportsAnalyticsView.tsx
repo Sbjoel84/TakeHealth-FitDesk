@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { isFullAccessRole } from '../../types';
 import { useApp } from '../../context/AppContext';
 import {
   TrendingUp,
@@ -229,7 +230,7 @@ export const ReportsAnalyticsView: React.FC = () => {
                     </span>
                   </td>
                   <td className="py-3 pl-3 pr-6 text-right">
-                    {(currentUser.role === 'super_admin' || currentUser.role === 'org_admin') && r.status === 'Submitted' ? (
+                    {(isFullAccessRole(currentUser.role) || currentUser.role === 'org_admin') && r.status === 'Submitted' ? (
                       <div className="flex justify-end gap-1.5">
                         <button
                           onClick={() => reviewDepartmentReport(r.id, 'Approved', 'Approved by Super Admin')}

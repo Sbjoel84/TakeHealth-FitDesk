@@ -39,7 +39,8 @@ import {
   Role,
   StaffClockRecord,
   UserProfile,
-  WorkoutSession
+  WorkoutSession,
+  isFullAccessRole
 } from '../types';
 import { DEFAULT_DEPARTMENTS, DEFAULT_PLANS, ROLE_DEFAULT_PAGES } from '../data/seedData';
 
@@ -65,7 +66,7 @@ export function isStaffRole(role: Role): boolean {
 }
 
 export function isAdminRole(role: Role): boolean {
-  return role === 'super_admin' || role === 'org_admin' || role === 'gym_admin';
+  return isFullAccessRole(role) || role === 'org_admin' || role === 'gym_admin';
 }
 
 /**

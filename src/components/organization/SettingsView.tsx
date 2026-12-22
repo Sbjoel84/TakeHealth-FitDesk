@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ALL_PLATFORM_PAGES, ROLE_DEFAULT_PAGES } from '../../data/seedData';
-import { Role, NotificationItem, UserProfile } from '../../types';
+import { Role, NotificationItem, UserProfile, isFullAccessRole } from '../../types';
 import {
   Building2,
   Users,
@@ -20,6 +20,8 @@ import {
 
 const ROLE_OPTIONS: { value: Role; label: string }[] = [
   { value: 'super_admin', label: 'Super Admin' },
+  { value: 'admin', label: 'Admin (Full Access)' },
+  { value: 'chairman', label: 'Chairman (Full Access)' },
   { value: 'org_admin', label: 'Organization Admin' },
   { value: 'gym_admin', label: 'Gym / Department Admin' },
   { value: 'receptionist', label: 'Receptionist' },
@@ -49,7 +51,7 @@ export const SettingsView: React.FC = () => {
   } = useApp();
 
   const [activeTab, setActiveTab] = useState<'roles' | 'circulars' | 'general' | 'security' | 'audit'>(
-    currentUser.role === 'super_admin' ? 'roles' : 'general'
+    isFullAccessRole(currentUser.role) ? 'roles' : 'general'
   );
   const [templateNotice, setTemplateNotice] = useState<string | null>(null);
   const [seedingTemplates, setSeedingTemplates] = useState(false);
@@ -212,7 +214,7 @@ export const SettingsView: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {(departments.length === 0 || plans.length === 0) &&
-            (currentUser.role === 'super_admin' || currentUser.role === 'org_admin') && (
+            (isFullAccessRole(currentUser.role) || currentUser.role === 'org_admin') && (
               <button
                 onClick={handleInitializeTemplates}
                 disabled={seedingTemplates}
@@ -593,7 +595,7 @@ export const SettingsView: React.FC = () => {
                         {u.role.replace('_', ' ')}
                       </span>
                       <p className="text-[10px] font-semibold text-slate-400 mt-0.5">
-                        {u.role === 'super_admin' ? 'All Pages' : `${pageCount} pages`}
+                        {isFullAccessRole(u.role) ? 'All Pages' : `${pageCount} pages`}
                       </p>
                     </div>
                   </button>
@@ -661,9 +663,9 @@ export const SettingsView: React.FC = () => {
                     <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                       Assigned Platform Pages ({draftPages.length} / {ALL_PLATFORM_PAGES.length} Active)
                     </p>
-                    {draftRole === 'super_admin' && (
+                    {isFullAccessRole(draftRole) && (
                       <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                        Super Admin retains root access to all pages
+                        This role retains root access to all pages
                       </span>
                     )}
                   </div>

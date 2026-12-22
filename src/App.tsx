@@ -18,6 +18,7 @@ import { TrainerDashboard } from './components/dashboards/TrainerDashboard';
 import { ReceptionistDashboard } from './components/dashboards/ReceptionistDashboard';
 import { QrCheckInView } from './components/fitness/QrCheckInView';
 import { ClientCoachProfileView } from './components/fitness/ClientCoachProfileView';
+import { isFullAccessRole } from './types';
 import { ClientWorkoutsView } from './components/fitness/ClientWorkoutsView';
 import { MembersView } from './components/fitness/MembersView';
 import { MemberProfileView } from './components/fitness/MemberProfileView';
@@ -140,7 +141,7 @@ const MainAppContent: React.FC = () => {
       : activeView;
 
   const isViewAuthorized =
-    currentUser.role === 'super_admin' || hasPageAccess(normalizedViewKey);
+    isFullAccessRole(currentUser.role) || hasPageAccess(normalizedViewKey);
 
   // Router for views
   const renderCurrentView = () => {
